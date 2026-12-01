@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice">
+<g fill="none" stroke="#FFF8EE" stroke-width="2" stroke-linecap="round" opacity=".45">
+<path d="M-10 128 C60 96 110 150 180 120 S300 88 410 118"/><path d="M-10 140 C60 108 110 162 180 132 S300 100 410 130"/></g>
+<g fill="#FFF8EE" opacity=".45"><ellipse cx="120" cy="116" rx="6" ry="4.5" transform="rotate(-22 120 116)" fill="#FFF8EE"/><path d="M125 114V90q7 3 8 11" fill="none" stroke="#FFF8EE" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="250" cy="108" rx="6" ry="4.5" transform="rotate(-22 250 108)" fill="#FFF8EE"/><path d="M255 106V82q7 3 8 11" fill="none" stroke="#FFF8EE" stroke-width="2.5" stroke-linecap="round"/></g></svg>

@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cranberry: #c8102e;
+  --color-forest: #1f5f3f;
+  --color-cream: #fff8ee;
+  --color-kraft: #d9b38c;
+  --color-gold: #e8b04b;
+  --color-ink: #2b2118;
+  --color-mist: #efe6d8;
+  --font-display: 'Jua', 'Pretendard Variable', sans-serif;
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+}
+
+html { background: var(--color-cream); color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
+body { margin: 0; min-height: 100dvh; font-family: var(--font-sans); word-break: keep-all; }
+
+:focus-visible { outline: 3px solid var(--color-forest); outline-offset: 2px; border-radius: 6px; }
+
+/* public/assets 의 SVG를 마스크로 써서 currentColor로 칠한다 (디자이너 파일을 그대로 교체 가능) */
+.icon {
+  display: inline-block; flex: none; background-color: currentColor;
+  mask: var(--src) center / contain no-repeat; -webkit-mask: var(--src) center / contain no-repeat;
+}
+
+.field {
+  width: 100%; border-radius: 14px; border: 2px solid var(--color-mist); background: #fff;
+  padding: 0.8rem 1rem; font-size: 1rem; color: var(--color-ink);
+}
+.field:focus { outline: none; border-color: var(--color-forest); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 999px; padding: 0.85rem 1.25rem; font-weight: 700; font-size: 1rem;
+  transition: transform 0.15s;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; }
+.btn-primary { background: var(--color-cranberry); color: var(--color-cream); }
+.btn-ghost { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); }
+
+@keyframes pop { 50% { transform: scale(1.25) rotate(-8deg); } }
+.pop { animation: pop 0.3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
