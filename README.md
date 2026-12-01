@@ -2,7 +2,7 @@
 
 매일 하나씩, 선물 포장 챌린지. 매일 바뀌는 포장 주제(한국 시간 기준)에 맞춰 포장하고 사진으로 기록한다.
 
-배포 주소: https://nonamegcbd.github.io/wrapsody/
+배포 주소: https://seowon-wd.github.io/wrapsody/
 
 ## 구조
 
