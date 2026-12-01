@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties, type ImgHTMLAttributes } from 'react'
 
 export const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`
 
@@ -8,18 +8,19 @@ export function Icon({ name, size = 24, className = '' }: { name: string; size?:
   return <span aria-hidden className={`icon ${className}`} style={style} />
 }
 
-/** 사용자 id 해시로 avatar-01~08 고정 배정 */
-export function Avatar({ userId, size = 40, className = '' }: { userId: string; size?: number; className?: string }) {
-  let h = 0
-  for (const c of userId) h = (h * 31 + c.charCodeAt(0)) | 0
-  const n = String((Math.abs(h) % 8) + 1).padStart(2, '0')
-  return (
-    <img src={asset(`avatars/avatar-${n}.svg`)} alt="" width={size} height={size} className={`rounded-full ${className}`} />
-  )
-}
-
 export function Illustration({ name, alt = '', className = '' }: { name: string; alt?: string; className?: string }) {
   return <img src={asset(`illustrations/${name}.svg`)} alt={alt} className={className} />
+}
+
+/** IndexedDB의 Blob을 화면에 보여주고, 사라질 때 object URL을 해제 */
+export function BlobImage({ blob, ...props }: { blob: Blob } & ImgHTMLAttributes<HTMLImageElement>) {
+  const [url, setUrl] = useState<string>()
+  useEffect(() => {
+    const u = URL.createObjectURL(blob)
+    setUrl(u)
+    return () => URL.revokeObjectURL(u)
+  }, [blob])
+  return <img src={url} {...props} />
 }
 
 /** 리본 곡선 구분선: 날짜를 악보 마디처럼 표시 */
